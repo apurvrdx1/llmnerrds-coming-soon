@@ -1,0 +1,228 @@
+---
+import '../styles/global.css';
+import Logo from '../components/Logo.astro';
+
+export const prerender = true;
+
+const title = 'llmnerrds · coming soon';
+const description = 'A t-shirt for people who love language models. Join the waitlist for an early-bird discount.';
+
+// Cycled on the page to echo the t-shirt's loading-verb gag.
+const thinkingVerbs = [
+  'Transfiguring',
+  'Quantumizing',
+  'Hullaballooing',
+  'Combobulating',
+  'Befuddling',
+  'Vibe-checking',
+  'Hallucinating',
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content="/hero.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  </head>
+  <body class="relative min-h-screen overflow-x-hidden">
+
+    <!-- Background shape echo: mustard blob top-left, orange blob bottom-right.
+         Continues the composition of the hero photo onto the page surface. -->
+    <div aria-hidden="true" class="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+      <div
+        class="absolute -left-32 -top-32 h-[460px] w-[460px] rounded-full opacity-90"
+        style="background: var(--color-mustard);"
+      ></div>
+      <div
+        class="absolute -right-40 top-[55%] h-[520px] w-[520px] rounded-[42%_58%_55%_45%/52%_48%_52%_48%] opacity-90"
+        style="background: var(--color-orange-soft);"
+      ></div>
+    </div>
+
+    <main class="mx-auto max-w-5xl px-5 pb-24 pt-8 sm:px-8 sm:pt-12">
+      <header class="mb-10 flex items-center justify-between">
+        <a href="/" class="inline-flex items-center" style="color: var(--color-ink);" aria-label="llmnerrds home">
+          <Logo class="h-7 w-auto sm:h-8" />
+        </a>
+        <span class="font-mono text-xs uppercase tracking-[0.18em]" style="color: var(--color-ink-soft);">
+          coming soon
+        </span>
+      </header>
+
+      <!-- Hero photo. Asymmetric frame: image bleeds toward the right edge on desktop
+           so the t-shirt's center aligns with the headline column on the left. -->
+      <figure class="relative -mx-2 sm:mx-0">
+        <img
+          src="/hero.png"
+          alt="One example combination: black t-shirt printed with orange monospace text reading Transfiguring, Quantumizing, Hullaballooing, Combobulating, Befuddling"
+          class="block h-auto w-full rounded-2xl border border-black/5 shadow-[0_30px_80px_-30px_oklch(0.18_0.018_60/0.35)]"
+          width="2000"
+          height="1050"
+        />
+      </figure>
+
+      <section class="mt-14 grid grid-cols-1 gap-12 sm:mt-20 sm:grid-cols-12">
+
+        <div class="sm:col-span-7">
+          <p class="font-mono text-xs uppercase tracking-[0.22em]" style="color: var(--color-ink-soft);">
+            build your own · drops soon
+          </p>
+          <h1 class="mt-3 font-mono text-[clamp(2rem,5vw,3.75rem)] font-medium leading-[1.05]">
+            A shirt that thinks<br />like&nbsp;<span class="caret" id="verb">Transfiguring</span>
+          </h1>
+          <p class="mt-6 max-w-xl text-lg leading-relaxed" style="color: var(--color-ink);">
+            Pick <strong>1 to 5</strong> Claude Code loading verbs. Stack them on a tee.
+            With <strong>billions of possible combinations</strong>, no one else has your shirt.
+          </p>
+
+          <!-- Tactile preview of the customizer concept. Decorative, not interactive. -->
+          <div class="mt-7 flex flex-wrap items-center gap-2 font-mono text-sm">
+            <span class="rounded-md border border-black/70 bg-white px-3 py-1.5" style="color: var(--color-ink);">* Pondering</span>
+            <span class="rounded-md border border-black/70 bg-white px-3 py-1.5" style="color: var(--color-ink);">* Vibing</span>
+            <span class="rounded-md border border-black/70 bg-white px-3 py-1.5" style="color: var(--color-ink);">* Hallucinating</span>
+            <span class="rounded-md px-3 py-1.5" style="background: var(--color-ink); color: var(--color-cream);">+ your pick</span>
+          </div>
+        </div>
+
+        <aside class="sm:col-span-5">
+          <div class="rounded-2xl border-2 border-black/90 bg-white/85 p-6 backdrop-blur-sm sm:p-7">
+            <p class="font-mono text-xs uppercase tracking-[0.18em]" style="color: var(--color-orange-tee);">
+              early-bird perks
+            </p>
+            <ul class="mt-4 space-y-3 text-base" style="color: var(--color-ink);">
+              <li class="flex gap-3">
+                <span class="font-mono leading-7" style="color: var(--color-orange-tee);">01</span>
+                <span>The <strong>first 50 signups</strong> get a special discount code at launch.</span>
+              </li>
+              <li class="flex gap-3">
+                <span class="font-mono leading-7" style="color: var(--color-orange-tee);">02</span>
+                <span><strong>10 of the first 50 orders</strong> win their custom shirt for free.</span>
+              </li>
+            </ul>
+
+            <form id="waitlist-form" class="mt-6 flex flex-col gap-3" novalidate>
+              <label class="sr-only" for="email">Email address</label>
+              <input
+                id="email"
+                name="email"
+                type="email"
+                required
+                autocomplete="email"
+                inputmode="email"
+                placeholder="you@domain.com"
+                class="w-full rounded-lg border border-black bg-white px-4 py-3 font-mono text-base outline-none placeholder:opacity-40 focus:ring-2"
+                style="color: var(--color-ink);"
+              />
+              <button
+                type="submit"
+                class="rounded-lg px-5 py-3 font-mono text-base font-medium transition-colors"
+                style="background: var(--color-ink); color: var(--color-cream);"
+                onmouseover="this.style.background='var(--color-orange-tee)'"
+                onmouseout="this.style.background='var(--color-ink)'"
+              >
+                Join the waitlist &nbsp;→
+              </button>
+              <p id="form-status" role="status" aria-live="polite" class="min-h-[1.25rem] font-mono text-sm"></p>
+            </form>
+          </div>
+
+          <p class="mt-4 px-2 font-mono text-xs uppercase tracking-[0.18em]" style="color: var(--color-ink-soft);">
+            No spam. One email when we launch.
+          </p>
+        </aside>
+      </section>
+
+      <footer class="mt-24 flex flex-col items-start justify-between gap-3 border-t border-black/10 pt-6 sm:flex-row sm:items-center">
+        <span class="font-mono text-xs" style="color: var(--color-ink-soft);">
+          © <span id="year"></span> llmnerrds
+        </span>
+        <span class="font-mono text-xs uppercase tracking-[0.18em]" style="color: var(--color-ink-soft);">
+          made for people who think
+        </span>
+      </footer>
+    </main>
+
+    <script define:vars={{ thinkingVerbs }}>
+      // Cycling verb rotator
+      const verbEl = document.getElementById('verb');
+      if (verbEl) {
+        let i = 0;
+        setInterval(() => {
+          i = (i + 1) % thinkingVerbs.length;
+          verbEl.classList.remove('verb-enter');
+          // Force reflow so the animation restarts
+          void verbEl.offsetWidth;
+          verbEl.textContent = thinkingVerbs[i];
+          verbEl.classList.add('verb-enter');
+        }, 1800);
+      }
+
+      // Footer year
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+    </script>
+
+    <script>
+      const form = document.getElementById('waitlist-form');
+      const status = document.getElementById('form-status');
+      const button = form?.querySelector('button[type="submit"]');
+      const input = form?.querySelector('input[name="email"]');
+
+      if (form && status && button && input) {
+        form.addEventListener('submit', async (e) => {
+          e.preventDefault();
+          const email = input.value.trim();
+          if (!email) {
+            status.textContent = 'Please enter your email.';
+            status.style.color = 'var(--color-orange-tee)';
+            return;
+          }
+
+          button.disabled = true;
+          const original = button.textContent;
+          button.textContent = 'Sending…';
+          status.textContent = '';
+
+          try {
+            const res = await fetch('/api/subscribe', {
+              method: 'POST',
+              headers: { 'content-type': 'application/json' },
+              body: JSON.stringify({ email }),
+            });
+            const data = await res.json();
+
+            if (!res.ok || !data.ok) {
+              status.textContent = data.error ?? 'Something went wrong. Try again.';
+              status.style.color = 'var(--color-orange-tee)';
+              return;
+            }
+
+            if (data.alreadySubscribed) {
+              status.textContent = `Already on the list. Position #${data.position}.`;
+            } else if (data.earlyBird) {
+              status.textContent = `You are in. #${data.position} of the first 50. Discount locked.`;
+            } else {
+              status.textContent = `You are in. Position #${data.position}.`;
+            }
+            status.style.color = 'var(--color-ink)';
+            input.value = '';
+          } catch {
+            status.textContent = 'Network error. Try again.';
+            status.style.color = 'var(--color-orange-tee)';
+          } finally {
+            button.disabled = false;
+            button.textContent = original;
+          }
+        });
+      }
+    </script>
+  </body>
+</html>
